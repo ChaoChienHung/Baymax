@@ -1,0 +1,3 @@
+# Baymax working agreements
+
+Read README.md and HANDOFF.md before non-trivial work. Keep TODO.md and HANDOFF.md current when scope or evidence changes. Record experiment settings and results in models/<family>/experiments/; keep observations distinct from hypotheses. Preserve raw data, checkpoints, environments, credentials and third-party checkouts outside Git. Do not represent an upstream reconstruction as the original authors' implementation or an unrun workflow as validated. Before running Slurm, inspect live resources and local policy; submit or cancel jobs only when authorized. Do not overwrite existing runs or alter a recorded experimental variant without recording the change.

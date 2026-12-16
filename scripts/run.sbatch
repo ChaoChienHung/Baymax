@@ -12,10 +12,9 @@ cd "${SLURM_SUBMIT_DIR:?Submit from Baymax repository root}"
 root="$PWD"
 run="${RUN_NAME:?Set a unique RUN_NAME}"
 [[ "$run" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || { echo 'Invalid RUN_NAME' >&2; exit 2; }
-upstream="${UPSTREAM_DIR:-$root/third_party/open_solved_jepa}"
+upstream="$root/models/INTACT/baseline"
 python_bin="${PYTHON_BIN:-$root/.venv/bin/python}"
 [[ -x "$python_bin" && -f "$upstream/src/train.py" ]] || { echo 'Python environment or upstream checkout missing' >&2; exit 2; }
-[[ -z "$(git -C "$upstream" status --porcelain)" ]] || { echo 'Upstream checkout has uncommitted changes; commit or clean them first' >&2; exit 2; }
 run_dir="$root/runs/$run"
 mkdir -p "$root/runs"
 mkdir "$run_dir" || { echo 'Run already exists; choose another RUN_NAME' >&2; exit 2; }
@@ -26,7 +25,7 @@ seed="${SEED:-3072}"
 {
   printf 'baymax_commit=%s\n' "$(git -C "$root" rev-parse HEAD)"
   printf 'baymax_dirty=%s\n' "$(test -z "$(git -C "$root" status --porcelain)" && echo false || echo true)"
-  printf 'upstream_commit=%s\n' "$(git -C "$upstream" rev-parse HEAD)"
+  printf 'upstream_reference_commit=%s\n' "83d3af6bd679f65f5573591074dbd1e550533523"
   printf 'job_id=%s\nmodes=%s\nsteps=%s\nbatch_size=%s\nseed=%s\n' "${SLURM_JOB_ID:-local}" "$modes" "$steps" "$batch" "$seed"
   "$python_bin" --version
   "$python_bin" -m pip freeze

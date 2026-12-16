@@ -2,11 +2,11 @@
 
 Baymax 是機器人學習研究專案：研究如何把視覺觀察和自然語言指令轉成動作，並在 LIBERO 模擬環境中驗證。名稱來自《大英雄天團》中的 Baymax。
 
-第一個研究方向是 JEPA 的語言與動作對齊。起點是獨立社群專案 [open_solved_jepa](https://github.com/vanwayplus/open_solved_jepa)，它本身是未公開方法的非官方重建，不是原作者的正式實作。Baymax 目前尚無模型訓練結果，也沒有自行實作模型或評估器。
+第一個研究方向是 JEPA 的語言與動作對齊。起點是獨立社群專案 [open_solved_jepa](https://github.com/vanwayplus/open_solved_jepa)，它本身是未公開方法的非官方重建，不是原作者的正式實作。基線程式已按版本引入 Baymax；目前尚無 Baymax 訓練或評估結果。
 
 ## 現在可以做什麼
 
-先參照 [SoC 設定與基線執行](docs/soc-baseline.md) 準備資料及上游程式，再以 Slurm 執行短訓練。`scripts/check_libero.py` 可在提交前檢查 40 個 HDF5 檔案的結構。訓練及閉環評估實際使用上游程式；腳本會保存上游 revision 與執行設定。此流程尚未在 SoC 實測。
+先參照 [SoC 設定與基線執行](docs/soc-baseline.md) 準備資料及環境，再以 Slurm 執行短訓練。`scripts/check_libero.py` 可在提交前檢查 40 個 HDF5 檔案的結構。訓練及閉環評估實際使用上游程式；腳本會保存基線來源版本與執行設定。此流程尚未在 SoC 實測。
 
 ## 研究規劃
 
@@ -22,3 +22,7 @@ Baymax 是機器人學習研究專案：研究如何把視覺觀察和自然語�
 - `scripts/`：資料檢查和 Slurm 入口。
 - `docs/`：操作指南。
 - `HANDOFF.md`、`TODO.md`、`INSIGHT.md`：狀態、待辦、研究觀察。
+
+## Reference
+
+- vanwayplus, [open_solved_jepa](https://github.com/vanwayplus/open_solved_jepa), commit `83d3af6bd679f65f5573591074dbd1e550533523`，MIT License。基線原始碼及原授權位於 [models/INTACT/baseline](models/INTACT/baseline/)。該專案為非官方獨立重建，並非原研究作者的正式實作。

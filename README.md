@@ -26,3 +26,7 @@ Baymax 是機器人學習研究專案：研究如何把視覺觀察和自然語�
 ## Reference
 
 - vanwayplus, [open_solved_jepa](https://github.com/vanwayplus/open_solved_jepa), commit `83d3af6bd679f65f5573591074dbd1e550533523`，MIT License。基線原始碼及原授權位於 [models/INTACT/baseline](models/INTACT/baseline/)。該專案為非官方獨立重建，並非原研究作者的正式實作。
+
+## License
+
+Baymax 原創程式碼依 [PolyForm Noncommercial License 1.0.0](LICENSE) 授權。第三方程式碼不適用此授權；`models/INTACT/baseline/` 仍依該目錄的 [MIT 授權](models/INTACT/baseline/LICENSE) 使用，其他第三方套件與素材亦適用各自的條款。

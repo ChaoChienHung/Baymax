@@ -1,9 +1,9 @@
 """Load a DAG, run its nodes in order, and reuse saved results. Standard library only.
 
 A DAG is one JSON file:
-  {"nodes": {"name": {"use": "Stage/Family/variant", "inputs": ["upstream"], ...settings}}, "output": "name"}
+  {"nodes": {"name": {"use": "node folder", "inputs": ["upstream"], ...settings}}, "output": "name"}
 
-A node is <Stage>/<Family>/<variant>/node.py with:
+A node is a folder with a node.py: <name>/ in the app, <Stage>/<Family>/<variant>/ in experiments. It has:
   def run(request, inputs, params, context) -> a JSON-serializable result
 It may import files beside it with `from .model import ...`. If its settings name a "run",
 params["weights"] is the folder holding that run's weights.
@@ -61,7 +61,7 @@ def plan(dag, output=None):
 def feature(name, path=None):
     """A feature's pipeline, and where its nodes and weights are. `path` replaces the pipeline with a candidate."""
     folder = APP / name
-    return load(path or folder / 'pipeline.json'), [folder / 'nodes', HERE / 'nodes'], [str(APP / 'models/{use}/{run}')]
+    return load(path or folder / 'pipeline.json'), [folder / 'nodes', HERE / 'nodes'], [str(APP / 'models/{run}')]
 
 
 class Runner:

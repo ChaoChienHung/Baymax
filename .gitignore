@@ -18,5 +18,5 @@ slurm-*.out
 *.ckpt
 *.hdf5
 *.h5
-app/models/*/*/*/*/*
-!app/models/*/*/*/*/release.json
+app/models/*/*
+!app/models/*/release.json

@@ -2,7 +2,7 @@ import unittest
 
 from core import ROOT
 from Pipeline.run import open_candidate
-from app.core.pipeline import plan
+from app.core.runner import plan
 
 
 class PipelinesTest(unittest.TestCase):

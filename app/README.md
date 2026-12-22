@@ -12,11 +12,11 @@ python3 cli.py <Feature> <request.json>     # use - to read the request from std
 
 ## Files
 
-- `<Feature>/`: one feature, with its README and its own `pipeline/`.
-  - `pipeline/pipeline.json`: the pipeline in use. There is only one per feature.
-  - `pipeline/nodes/<Stage>/<Family>/<variant>/node.py`: adopted nodes, with `run(request, inputs, params, context)`.
-  - `pipeline/models/`: adopted weights, each with a `release.json` naming its source run. Not in git.
-- `core/`: what features share: the pipeline runner and helpers. When a second feature needs the same node or model, move it to `core/nodes/` or `core/models/`; features look there after their own folder.
+- `<Feature>/`: one feature, with its README and its own pipeline.
+  - `pipeline.json`: the pipeline in use. There is only one per feature.
+  - `nodes/<Stage>/<Family>/<variant>/node.py`: adopted nodes, with `run(request, inputs, params, context)`.
+- `models/<Stage>/<Family>/<variant>/<run>/`: adopted weights, shared by all features, each with a `release.json` naming its source run. Weights are not in git.
+- `core/`: what features share: `runner.py`, which runs any `pipeline.json`, and helpers. When a second feature needs the same node, move it to `core/nodes/`; features look there after their own `nodes/`.
 
 Features do not import from each other.
 

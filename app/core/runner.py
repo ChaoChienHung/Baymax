@@ -60,8 +60,8 @@ def plan(dag, output=None):
 
 def feature(name, path=None):
     """A feature's pipeline, and where its nodes and weights are. `path` replaces the pipeline with a candidate."""
-    places = [APP / name / 'pipeline', HERE]
-    return load(path or places[0] / 'pipeline.json'), [p / 'nodes' for p in places], [str(p / 'models/{use}/{run}') for p in places]
+    folder = APP / name
+    return load(path or folder / 'pipeline.json'), [folder / 'nodes', HERE / 'nodes'], [str(APP / 'models/{use}/{run}')]
 
 
 class Runner:

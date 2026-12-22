@@ -7,12 +7,12 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(APP.parent))
-from app.core.pipeline import PipelineError, Runner, feature, plan  # noqa: E402
+from app.core.runner import PipelineError, Runner, feature, plan  # noqa: E402
 
 ADD = 'def run(request, inputs, params, context):\n    context["calls"].append(params["n"])\n    return sum(inputs) + params["n"] + request["x"]\n'
 
 
-class PipelineTest(unittest.TestCase):
+class RunnerTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -70,8 +70,8 @@ class PipelineTest(unittest.TestCase):
 
 class AppTest(unittest.TestCase):
     def test_every_feature_uses_only_app_nodes(self):
-        for path in APP.glob('*/pipeline/pipeline.json'):
-            dag, nodes, weights = feature(path.parent.parent.name)
+        for path in APP.glob('*/pipeline.json'):
+            dag, nodes, weights = feature(path.parent.name)
             for name in plan(dag):
                 Runner(nodes, weights).find(dag['nodes'][name]['use'])
 

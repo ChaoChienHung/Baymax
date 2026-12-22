@@ -12,11 +12,11 @@ cd "${SLURM_SUBMIT_DIR:?Submit from Baymax repository root}"
 root="$PWD"
 run="${RUN_NAME:?Set a unique RUN_NAME}"
 [[ "$run" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || { echo 'Invalid RUN_NAME' >&2; exit 2; }
-upstream="$root/models/INTACT/baseline"
+upstream="$root/experiments/Policy/INTACT/baseline"
 python_bin="${PYTHON_BIN:-$root/.venv/bin/python}"
 [[ -x "$python_bin" && -f "$upstream/src/train.py" ]] || { echo 'Python environment or upstream checkout missing' >&2; exit 2; }
-run_dir="$root/runs/$run"
-mkdir -p "$root/runs"
+run_dir="$upstream/runs/$run"
+mkdir -p "$upstream/runs"
 mkdir "$run_dir" || { echo 'Run already exists; choose another RUN_NAME' >&2; exit 2; }
 modes="${MODES:-platonic_intact}"
 steps="${STEPS:-2}"

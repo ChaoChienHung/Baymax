@@ -3,7 +3,7 @@
 A DAG is one JSON file:
   {"nodes": {"name": {"use": "node folder", "inputs": ["upstream"], ...settings}}, "output": "name"}
 
-A node is a folder with a node.py: <name>/ in the app, <Stage>/<Family>/<variant>/ in experiments. It has:
+A node is a folder with a node.py: <name>/ in the app, <Module>/<Family>/<variant>/ in experiments. It has:
   def run(request, inputs, params, context) -> a JSON-serializable result
 It may import files beside it with `from .model import ...`. If its settings name a "run",
 params["weights"] is the folder holding that run's weights.

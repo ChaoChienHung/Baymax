@@ -1,4 +1,4 @@
-"""Shared by every stage. Importing it makes the application importable as `app`."""
+"""Shared by every module. Importing it makes the application importable as `app`."""
 import sys
 from pathlib import Path
 

@@ -1,15 +1,15 @@
 # Experiments
 
-Compare methods on the same cases with the same scoring. Everything is organized by what is being studied: stage → family → variant. `Pipeline/` follows the same pattern, with a feature as the family and a candidate pipeline as the variant. Capitalized folders are what you study; lowercase ones are shared tools.
+Compare methods on the same cases with the same scoring. Everything is organized by what is being studied: module → family → variant. `Pipeline/` follows the same pattern, with a feature as the family and a candidate pipeline as the variant. Capitalized folders are what you study; lowercase ones are shared tools.
 
 Every level has a `README.md` and an `INSIGHT.md`; families and features also have an `Experiment-log.md`.
 
 ## Variants
 
-`<Stage>/<Family>/<variant>/` holds everything about one implementation: code, `tests/`, and `runs/`.
+`<Module>/<Family>/<variant>/` holds everything about one implementation: code, `tests/`, and `runs/`.
 
 - The family folder holds only its three documents, so variants are compared in one place.
-- Variants do not import from each other. Shared code goes in `core/` or `<Stage>/core/`.
+- Variants do not import from each other. Shared code goes in `core/` or `<Module>/core/`.
 - Use a new run for new settings. Copy the variant to change its behavior: once a logged result depends on it, it is frozen.
 - `node.py` makes a variant callable from a pipeline. Methods without training may consist of `node.py` alone.
 - Packages a variant needs go in its own `requirements.txt`.
@@ -17,7 +17,7 @@ Every level has a `README.md` and an `INSIGHT.md`; families and features also ha
 
 ## Pipelines
 
-`Pipeline/<Feature>/<candidate>/` connects variants from several stages, to see whether the final result improves. It holds no model code and trains nothing, only `pipeline.json`, a README, and `runs/`:
+`Pipeline/<Feature>/<candidate>/` connects variants from several modules, to see whether the final result improves. It holds no model code and trains nothing, only `pipeline.json`, a README, and `runs/`:
 
 ```json
 {
@@ -30,7 +30,7 @@ Every level has a `README.md` and an `INSIGHT.md`; families and features also ha
 
 - `use` is a variant, looked up here first and then in the app. `run` picks one of its trained runs. `inputs` are upstream nodes. Everything else is a setting.
 - The candidate name `app` means the pipeline in use. It runs with only the app's nodes and models, so it measures what ships.
-- Agree on one output format per stage, so its variants are interchangeable.
+- Agree on one output format per module, so its variants are interchangeable.
 - A node's result is reused while its code, settings, run name, upstream, request, data, and the shared code in `app/core/` stay the same. Never change the weights of an existing run; train a new one. Random nodes need a fixed `seed`.
 
 ## Runs
@@ -53,7 +53,7 @@ Reopening a run with different settings is refused. For long training, extend `c
 Run these in `experiments/`.
 
 ```sh
-python3 -m <Stage>.<Family>.<variant>.train --run <run>
+python3 -m <Module>.<Family>.<variant>.train --run <run>
 python3 -m Pipeline.run <Feature> <candidate> <set>
 python3 -m Pipeline.run <Feature> <candidate> <set> --output <node>    # judge one node
 python3 -m core.compare <set> <baseline run folder> <other run folder>

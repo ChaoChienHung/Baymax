@@ -20,3 +20,6 @@ slurm-*.out
 *.h5
 app/models/*/*
 !app/models/*/release.json
+
+# Private or machine-only notes
+/docs/local/
